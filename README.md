@@ -1,2 +1,21 @@
-# optimized-funnel-in-motion
-The Optimized CEO Funnel in Motion dashboard template and setup guide.
+# The Optimized Funnel in Motion
+
+A five-stage interactive customer journey from [The Optimized CEO](https://www.theoptimized.ceo/guides): attract, capture, nurture, convert, and keep + refer. Watch a fictional branching funnel, then map your own.
+
+## Start in 5 steps
+
+1. Select **Code → Download ZIP**, unzip it, then open `index.html`. Keep `funnel.css` and `funnel.js` alongside it. No build step, server, or API keys.
+2. Switch between **Sample data** and **Setup**. Try Replay and select a stage to inspect its metrics and handoff. Sample data is fictional and never copied into your setup.
+3. In Setup, name your business/offer, where you track the work, channels and events for each stage, review cadence, and your observed counts and targets. The manual board calculates the metrics from your inputs. Unknown is not zero.
+4. Copy your setup and the CSV starter header into a new private Google Sheet, and keep the exported setup JSON. Data entered in Setup stays in this browser until you choose to copy/download it; if storage is unavailable, export before leaving.
+5. If you want an agent to collect or analyze numbers, give Claude the downloaded folder and the private Sheet link you authorize. Use the copyable prompt and specify each approved source, stage definition, date range and review cadence. Run a small read-only check before scheduling it. The public HTML does not connect to Sheets or APIs by itself.
+
+### A prompt to get started
+
+> I downloaded The Optimized Funnel in Motion from https://github.com/advancewithada-sketch/optimized-funnel-in-motion. My extracted folder contains index.html, funnel.css and funnel.js. Read those files and the setup JSON I exported. Help me map my five stages to actual events in my business. Ask which private Google Sheet and reporting sources I authorize, then help me set up a dated event log using the supplied CSV header. Keep fictional sample data out of my records. Count distinct people within comparable cohorts, report missing coverage instead of assuming zero, and explain which handoff needs attention. Start read-only and show a test before adding any recurring tasks. No writes, contact, API keys in public source, or changes to a live campaign without my approval.
+
+## Optional weekly reporting
+
+The separate [Optimized Marketing Funnel guide](https://www.theoptimized.ceo/guides/funnel-digest) explains a scheduled reporting agent and source access. That agent is separate from this portable demo. Only connect your own accounts, keep credentials in secure local settings, and verify the actual data path before calling it live.
+
+Made by Ada, Fractional COO, at [The Optimized CEO](https://www.theoptimized.ceo).

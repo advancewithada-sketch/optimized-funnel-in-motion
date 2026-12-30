@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Optimized Funnel in Motion | The Optimized CEO</title><meta name="description" content="See a fictional business move through five funnel stages, then map your own in a private browser-local setup."><link rel="stylesheet" href="funnel.css"><script defer src="funnel.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="./" aria-label="The Optimized CEO home"><span class="logo">O</span><span>THE OPTIMIZED CEO</span></a><span class="edition">FIELD GUIDE <span>01</span></span></div></header>
+<main id="main" class="wrap">
+<section class="intro" aria-labelledby="page-title"><p class="eyebrow"><span class="dot"></span> THE OPERATIONS SERIES</p><h1 id="page-title">The Optimized Funnel <em>in Motion.</em></h1><p>See where people move forward, where they stop, and what you’d check next. Then set up the same map for your own business.</p></section>
+<div class="viewbar"><div class="switch" role="group" aria-label="Choose a view"><button type="button" aria-pressed="true" id="demo-tab">Sample data</button><button type="button" aria-pressed="false" id="setup-tab">Setup</button></div><span class="status" id="view-status"><span class="dot"></span> Fictional example</span></div>
+<section id="demo" aria-label="Sample data">
+  <div class="strip"><div><span class="eye">EXAMPLE BUSINESS / 01</span><h2>Willow Studio</h2><p>A fictional creative studio turning inquiries into recurring client work.</p></div><span class="chip">ILLUSTRATIVE COHORT</span></div>
+  <div class="metric-grid" id="metrics" aria-label="Fictional cohort metrics"></div>
+  <section class="card flow" aria-labelledby="flow-title">
+    <div class="cardhead"><div><p class="eye">01 / FLOW MAP</p><h2 id="flow-title">Follow the movement</h2><p>Select a stage to see what it measures.</p></div><div class="playgroup"><button id="play" type="button" class="btn dark">Play flow</button><button id="replay" type="button" class="btn">Replay</button></div></div>
+    <div class="flowgrid"><div class="instrument" aria-label="Five-stage example funnel">
+      <div class="network-scroll" tabindex="0" aria-label="Scrollable example network, from attraction to referral"><svg id="network" viewBox="0 0 1050 395" role="img" aria-label="Five lanes of a fictional branching funnel, from four discovery sources to two retention outcomes" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      <ol id="stages" class="stages" aria-label="Select stage for details"></ol>
+      <div class="legend"><span><i class="solid-key"></i> Direct handoff</span><span><i class="dashed-key"></i> Optional path</span><span><i class="pearl-key"></i> Illustrative movement</span></div>
+      <p class="chartnote">The network narrows as the cohort progresses. Several paths can run together. Sample movement is illustrative, not individual people or live activity.</p>
+    </div><div class="inspector" id="detail" aria-live="polite"></div></div>
+    <p class="sr" id="motion-message" role="status"></p>
+  </section>
+  <section class="handoff"><div><p class="eye">02 / YOUR BUSINESS</p><h2>Put your own funnel on paper.</h2><p>Start with a blank setup. Willow Studio’s sample numbers stay here.</p></div><button type="button" class="btn dark" id="open-setup">Set up my funnel</button></section>
+</section>
+<section id="setup" aria-label="Your setup" hidden>
+  <div class="strip"><div><span class="eye">YOUR CONFIGURATION</span><h2>Make it yours</h2><p>Define what moves someone forward. Your settings stay in this browser unless you copy or download them.</p></div><span class="chip">NO CONNECTIONS ACTIVE</span></div>
+  <div class="setupgrid"><nav class="steps" aria-label="Setup steps">
+    <button id="nav-0" type="button" aria-current="step"><b>01</b><span>Describe your funnel<small>Business & tools</small></span></button>
+    <button id="nav-1" type="button"><b>02</b><span>Map stages & targets<small>What counts at each step</small></span></button>
+    <button id="nav-2" type="button"><b>03</b><span>Take your setup with you<small>Sheet starter & agent prompt</small></span></button>
+    <p id="save-state" class="save-state" role="status"></p>
+  </nav>
+  <div class="card stepcard">
+    <section id="step-0" aria-labelledby="step-title-0"><p class="eye">STEP 01 / 03</p><h2 id="step-title-0" tabindex="-1">What are you tracking?</h2><p>Start with one offer or one journey. A source is where you’ll check the numbers, not a connection this site makes.</p>
+    <div class="fields"><label>Business name<input id="business" maxlength="100" placeholder="e.g. Your studio"></label><label>Offer or customer journey<input id="offer" maxlength="120" placeholder="e.g. Discovery call to retained client"></label><label>Where the records live<input id="tools" maxlength="140" placeholder="e.g. CRM, forms, calendar"></label><label>Review cadence<select id="cadence"><option value="">Choose a cadence</option><option>Weekly</option><option>Every two weeks</option><option>Monthly</option></select></label></div>
+    <div class="actions"><button id="next-0" class="btn dark" type="button">Next: Map stages</button></div></section>
+    <section id="step-1" aria-labelledby="step-title-1" hidden><p class="eye">STEP 02 / 03</p><h2 id="step-title-1" tabindex="-1">Define the handoffs</h2><p>These labels match the original five stages. Rename them if your funnel works differently. Choose one event per stage so you don’t count a person twice. Describe your actual channels or routes for each stage. Add an observed count if you have one; leave it blank if it isn’t known.</p>
+    <div id="setup-stages" class="setup-stages"></div><div class="actions"><button id="back-1" class="btn" type="button">Back</button><button id="next-1" class="btn dark" type="button">Next: Export setup</button></div></section>
+    <section id="step-2" aria-labelledby="step-title-2" hidden><p class="eye">STEP 03 / 03</p><h2 id="step-title-2" tabindex="-1">Your funnel board</h2><p>These are the counts you entered for one review period. Nothing is imported, and a missing count doesn’t become zero.</p><div id="local-board" class="local-board" aria-label="Your local funnel metrics"></div><h3 class="export-title">Set it up in your own tools</h3><p>Start a Sheet with the header row below, then use the prompt with your own agent. Only give that agent the data it’s authorized to see.</p><ol class="exportsteps"><li>Copy the CSV header into a new Google Sheet or spreadsheet.</li><li>Log dated events using stable, non-identifying IDs.</li><li>Use the prompt to review stage counts, gaps and handoffs. Nothing here is connected or running automatically.</li></ol>
+    <label for="export-data">Copyable setup and agent prompt</label><textarea id="export-data" readonly rows="10" spellcheck="false"></textarea><div class="actions"><button id="back-2" class="btn" type="button">Back</button><button id="copy-config" class="btn dark" type="button">Copy setup & prompt</button><button id="download-config" class="btn" type="button">Download JSON</button></div><p id="export-result" role="status"></p>
+    <details class="reset"><summary>Clear this browser’s setup</summary><p>This removes only this funnel setup on this device. Download a copy first if you want to keep it.</p><button id="reset-config" class="btn" type="button">Clear local setup</button></details></section>
+  </div></div>
+</section>
+</main><footer class="wrap footer"><span>THE OPTIMIZED CEO</span><span>Sample data is fictional. Setup stays on this device.</span></footer>
+</body></html>
