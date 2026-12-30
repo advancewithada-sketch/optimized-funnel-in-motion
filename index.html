@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f5f7">
-<title>Funnel in motion · The Optimized CEO</title>
+<title>The Optimized CEO · Live Marketing Funnel Dashboard</title>
 <link rel="icon" href="brand.svg">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="diagram.css"></head>
 <body class="mapping">
 <header><div class="wrap head">
-<div class="brand"><svg class="toc-wire-logo" width="36" height="36" data-toc-wire-logo="" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="#0a0a0c" stroke-linecap="round"><line x1="90.137" y1="32.057" x2="29.863" y2="32.057" stroke-width="2.983"/><line x1="90.137" y1="32.057" x2="94.195" y2="91.705" stroke-width="3.184"/><line x1="90.137" y1="32.057" x2="60.000" y2="38.219" stroke-width="3.527"/><line x1="90.137" y1="32.057" x2="60.000" y2="73.904" stroke-width="2.791"/><line x1="25.805" y1="91.705" x2="29.863" y2="32.057" stroke-width="3.184"/><line x1="25.805" y1="91.705" x2="94.195" y2="91.705" stroke-width="3.385"/><line x1="25.805" y1="91.705" x2="60.000" y2="38.219" stroke-width="3.728"/><line x1="25.805" y1="91.705" x2="60.000" y2="73.904" stroke-width="2.992"/><line x1="29.863" y1="32.057" x2="60.000" y2="38.219" stroke-width="3.527"/><line x1="29.863" y1="32.057" x2="60.000" y2="73.904" stroke-width="2.791"/><line x1="94.195" y1="91.705" x2="60.000" y2="38.219" stroke-width="3.728"/><line x1="94.195" y1="91.705" x2="60.000" y2="73.904" stroke-width="2.992"/></g></svg>The Optimized CEO</div>
+<div class="brand"><svg class="toc-wire-logo" width="36" height="36" data-toc-wire-logo="" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="#0a0a0c" stroke-linecap="round"><line x1="90.137" y1="32.057" x2="29.863" y2="32.057" stroke-width="2.983"/><line x1="90.137" y1="32.057" x2="94.195" y2="91.705" stroke-width="3.184"/><line x1="90.137" y1="32.057" x2="60.000" y2="38.219" stroke-width="3.527"/><line x1="90.137" y1="32.057" x2="60.000" y2="73.904" stroke-width="2.791"/><line x1="25.805" y1="91.705" x2="29.863" y2="32.057" stroke-width="3.184"/><line x1="25.805" y1="91.705" x2="94.195" y2="91.705" stroke-width="3.385"/><line x1="25.805" y1="91.705" x2="60.000" y2="38.219" stroke-width="3.728"/><line x1="25.805" y1="91.705" x2="60.000" y2="73.904" stroke-width="2.992"/><line x1="29.863" y1="32.057" x2="60.000" y2="38.219" stroke-width="3.527"/><line x1="29.863" y1="32.057" x2="60.000" y2="73.904" stroke-width="2.791"/><line x1="94.195" y1="91.705" x2="60.000" y2="38.219" stroke-width="3.728"/><line x1="94.195" y1="91.705" x2="60.000" y2="73.904" stroke-width="2.992"/></g></svg><span class="public-brand-copy"><span id="public-brand-name">The Optimized CEO</span><small>Live Marketing Funnel Dashboard</small></span></div>
 <div class="headRight">
-<button id="setup-toggle" aria-pressed="false">Setup</button><button class="asof" id="about" data-icon="history">Fictional sample</button>
+<div class="public-seg" role="group" aria-label="Choose view"><button id="demo-mode" aria-pressed="true" type="button">Sample data</button><button id="setup-toggle" aria-pressed="false" type="button">Setup</button></div><button class="asof" id="about" data-icon="history">Fictional sample</button>
 <button id="open" class="primary" data-icon="chart">View KPIs</button></div>
 <div id="replayActions" role="group" aria-label="Replay options">
 <button data-mode="all" aria-pressed="true">All sample leads</button>
@@ -22,6 +22,19 @@
 </div>
 </div></header>
 <main class="wrap">
+<section class="public-onboard" id="public-onboard" aria-label="About your funnel and setup">
+ <div class="setupbar"><div id="public-intro-copy"><b>Sample data.</b> You’re looking at an example of how customers find a business, make an inquiry, get to know it, become clients and come back or refer someone. Play the moving contacts to see where they go, or click any card to explore a path. Switch to Setup to make this map yours.</div><span class="setup-chip" id="public-mode-pill">Example only</span></div>
+ <section id="public-steps" class="obstep" hidden aria-label="Set up your funnel">
+  <div class="obtop"><div><h1>Set up your own funnel</h1><p>Start with the channels you actually use. Each step builds on the last one, but you can change any part later. This is your map before anything is connected.</p></div><button type="button" id="public-step-hide" class="setup-small">Hide steps</button></div>
+  <ol class="obsteps">
+   <li><button type="button" data-setup-step="1"><span class="obn">1</span><span class="obt"><b>About your business</b><small>Name it and choose the period you want to review.</small></span><span class="obst">Start</span></button></li>
+   <li><button type="button" data-setup-step="2"><span class="obn">2</span><span class="obt"><b>Choose your channels</b><small>Remove what you don’t use; add the ones you do.</small></span><span class="obst">Step 2</span></button></li>
+   <li><button type="button" data-setup-step="3"><span class="obn">3</span><span class="obt"><b>Connect your sources</b><small>Click a card, choose a platform, then choose an available way to bring in data.</small></span><span class="obst">Step 3</span></button></li>
+   <li><button type="button" data-setup-step="4"><span class="obn">4</span><span class="obt"><b>Review your funnel</b><small>Enter targets and actual counts; download your map setup.</small></span><span class="obst">Step 4</span></button></li>
+  </ol><div class="obfoot"><span id="public-step-status" role="status">0 of 4 steps done</span><button class="setup-small" type="button" id="public-step-details">What can I connect today?</button></div>
+ </section>
+ <div id="public-local-tools" hidden><button type="button" id="public-show-steps" class="setup-small" hidden>Show all setup steps</button><button type="button" id="public-manage-channels" class="setup-action">Edit your channels</button><button type="button" id="public-open-sources" class="setup-action">Connect a source</button><span>Click any dashed card to change just that source.</span></div>
+</section>
 <section id="motion">
 <div id="panel">
 <button id="board" aria-label="Open KPIs for the current stage"><canvas id="flow" aria-hidden="true"></canvas></button>
@@ -44,7 +57,7 @@
 <span id="elapsed"></span>
 <div class="track"><input type="range" id="seek" min="0" max="100" step=".01" value="0" aria-label="Replay position"><div id="ticks"></div></div>
 <span id="duration"></span>
-<button id="viewToggle" title="Switch visualization">3D view</button>
+<button id="viewToggle" hidden aria-hidden="true" tabindex="-1"></button>
 <button id="camera" aria-pressed="false" data-icon="camera"><span>Follow cam</span></button>
 <div class="select speed"><select id="speed" aria-label="Playback speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></div>
 <button id="sound" title="Turn sound on" aria-label="Turn sound on" data-icon="mute"></button>
@@ -55,7 +68,7 @@
 <div class="subhead"><h2 id="activityTitle">Recent activity</h2><div class="actions"><div class="select date" data-icon="calendar"><select id="range" aria-label="Activity date range"><option value="30">Last 30 days</option><option value="90" selected>Last 90 days</option><option value="365">Last 12 months</option><option value="all">All history</option></select></div>
 <div class="select filter" data-icon="filter"><select id="filter" aria-label="Filter activity by stage"><option value="-1">All stages</option></select></div></div></div>
 <div id="log" class="panel"></div>
-<section id="public-setup" class="panel" hidden aria-labelledby="setup-heading"><h2 id="setup-heading">Your local funnel setup</h2><p>Click any card on the map to configure a source. Choose a platform, then manually enter a total or import a local aggregate CSV. No live account connection or credentials.</p><div class="setup-fields"><label>Business name<input id="setup-business" maxlength="100" placeholder="Your business"></label><label>Review period<input id="setup-period" maxlength="100" placeholder="e.g. January 2027"></label></div><div id="setup-counts"></div><div class="setup-actions"><button id="setup-export" class="primary">Download setup JSON</button><button id="setup-clear">Clear local setup</button></div><p id="setup-status" role="status"></p></section>
+<section id="public-setup" class="panel" hidden aria-labelledby="setup-heading"><h2 id="setup-heading">Your funnel numbers</h2><p>Enter totals for the same review period. Missing counts stay blank, not zero. Your own settings are saved in this browser. No account is connected; manual entry and local CSV import are available today.</p><div class="setup-fields"><label>Business name<input id="setup-business" maxlength="100" placeholder="Your business"></label><label>Review period<input id="setup-period" maxlength="100" placeholder="e.g. January 2027"></label></div><div id="setup-counts"></div><div class="setup-actions"><button id="setup-export" class="primary">Download setup JSON</button><label class="setup-import">Import saved setup <input id="setup-import" type="file" accept=".json,application/json"></label><button id="setup-clear">Clear local setup</button></div><p id="setup-status" role="status"></p></section>
 </section>
 <section id="dashboard" hidden>
 <div class="pagehead"><h1>KPI dashboard</h1><div class="actions"><button id="back" data-icon="pulse" class="primary">Activity replay</button></div></div>

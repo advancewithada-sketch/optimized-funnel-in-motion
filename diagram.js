@@ -92,7 +92,7 @@ function mapCard(n){
  b.className='mapCard '+n.type+(missing.includes(n.id)?' missing':'')+(['pin','meta','dead'].includes(n.id)?' idle':'');
  b.style.setProperty('--tint',n.id==='dead'?'#ff8e86':colors[n.stage]);
  b.style.left=n.x+'px';b.style.width=n.w+'px';
- b.innerHTML='<span class="mapName">'+(logo[n.id]?'<span class="logoBox">'+logo[n.id]+'</span>':'')+n.name+'</span>'+(n.smallPrint?'<span class="mapNote">'+n.smallPrint+'</span>':'');
+ b.innerHTML='<span class="mapName">'+(logo[n.id]?'<span class="logoBox">'+logo[n.id]+'</span>':'')+html(n.name)+'</span>'+(n.smallPrint?'<span class="mapNote">'+html(n.smallPrint)+'</span>':'');
  b.setAttribute('aria-label',shortNameFor(n.id)+', show connections');
  b.onclick=()=>{if(!moveLock)openCard(n.id)};
  b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!dragging)highlight(n.id)};
@@ -136,6 +136,7 @@ function rounded(ps){
 function routePath(k,a,b){
  let x=a.x,y=a.y+a.h/2,X=b.x,Y=b.y-b.h/2;
  const mid=(y+Y)/2,side=b.x+b.w/2,edge=a.x+a.w/2;
+ if(a.id.startsWith('custom_'))return 'M'+x+' '+y+' C'+x+' '+(y+(Y-y)*.65)+' '+X+' '+(Y-(Y-y)*.65)+' '+X+' '+Y;
  if(k==='positive_reply:dashboard_offer')return rounded([[x,y],[x,y+10],[1366,y+10],[1366,b.y],[b.x+b.w/2,b.y]]);
  if(k==='refer:ref')return rounded([[edge,a.y],[1378,a.y],[1378,b.y],[side,b.y]]);
  if(k==='news:dead')return rounded([[edge,a.y],[b.x-b.w/2,b.y]]);
@@ -224,7 +225,8 @@ function layoutDiagram(){
  const rows=[0,1,2.47,5,8];rails.forEach((r,i)=>r.style.top=(pad+step*rows[i])+'px');
  world.style.width=mapWidth+'px';world.style.height=mapHeight+'px';wire.replaceChildren();
  wire.setAttribute('viewBox','0 0 '+mapWidth+' '+mapHeight);
- mapKeys.slice().sort((a,b)=>Number(observed.has(a))-Number(observed.has(b))).forEach(createWire);
+ Object.keys(routes).forEach(k=>delete routes[k]);
+ mapKeys.slice().filter(k=>{const [a,b]=k.split(':');return mapData[a]&&mapData[b]&&!mapData[a].el.hidden&&!mapData[b].el.hidden}).sort((a,b)=>Number(observed.has(a))-Number(observed.has(b))).forEach(createWire);
  scaleFit=Math.min(w/mapWidth,h/mapHeight);
  userScale=1;
  shiftX=0;shiftY=0;
@@ -389,10 +391,6 @@ function drawDiagram(){
   setViewport(lerp(shiftX,(mapWidth/2-fx)*zoom,cin),lerp(shiftY,(mapHeight/2-fy)*zoom,cin),zoom)
  }else setViewport(shiftX,shiftY,z)
 }
-$('viewToggle').onclick=()=>{
- mapping=!mapping;document.body.classList.toggle('mapping',mapping);
- $('viewToggle').textContent=mapping?'3D view':'Flow map';$('leadTip').hidden=true;
- cameraText();requestAnimationFrame(resizeFlow)
-};
+$('viewToggle').onclick=()=>{};
 mapReload=()=>{highlight('');if(mapping){wide=overview?1:0;layoutDiagram()}};
 new ResizeObserver(()=>{if(mapping)layoutDiagram()}).observe(mapView)
