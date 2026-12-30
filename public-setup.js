@@ -173,5 +173,5 @@ function openAI(){
 for(const id of ['public-ai','public-ai-small','public-ai-bottom'])$(id).onclick=openAI;
 for(const id of ['public-sheet','public-sheet-bottom'])$(id).onclick=openSheetSetup;
 $('public-start-quiz').onclick=()=>openQuiz(0);
-let started=false;try{started=!!(localStorage.getItem(publicKey)||localStorage.getItem(publicKey+'.started'))}catch{}setPublicMode(started?'setup':'demo');
+let started=false;try{started=!!(localStorage.getItem(publicKey)||localStorage.getItem(publicKey+'.started'))}catch{}setPublicMode(!window.TOC_SUITE_PREVIEW&&started?'setup':'demo');if(!started&&!window.TOC_SUITE_PREVIEW&&!matchMedia('(prefers-reduced-motion: reduce)').matches){play(true)}
 $('public-sample-start').onclick=()=>{setPublicMode('setup');openQuiz(0)};
