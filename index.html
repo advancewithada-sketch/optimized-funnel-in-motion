@@ -1,45 +1,73 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Optimized Funnel in Motion | The Optimized CEO</title><meta name="description" content="See a fictional business move through five funnel stages, then map your own in a private browser-local setup."><link rel="stylesheet" href="funnel.css"><script defer src="funnel.js"></script></head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap bar"><a class="brand" href="./" aria-label="The Optimized CEO home"><svg class="logo toc-oct" id="toc-logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g id="toc-edges"></g></svg><span>THE OPTIMIZED CEO</span></a><span class="edition">FIELD GUIDE <span>01</span></span></div></header>
-<main id="main" class="wrap">
-<section class="intro" aria-labelledby="page-title"><p class="eyebrow"><span class="dot"></span> THE OPERATIONS SERIES</p><h1 id="page-title">The Optimized Funnel <em>in Motion.</em></h1><p>See where people move forward, where they stop, and what you’d check next. Then set up the same map for your own business.</p></section>
-<div class="viewbar"><div class="switch" role="group" aria-label="Choose a view"><button type="button" aria-pressed="true" id="demo-tab">Sample data</button><button type="button" aria-pressed="false" id="setup-tab">Setup</button></div><span class="status" id="view-status"><span class="dot"></span> Fictional example</span></div>
-<section id="demo" aria-label="Sample data">
-  <div class="strip"><div><span class="eye">EXAMPLE BUSINESS / 01</span><h2>Willow Studio</h2><p>A fictional creative studio turning inquiries into recurring client work.</p></div><span class="chip">ILLUSTRATIVE COHORT</span></div>
-  <div class="metric-grid" id="metrics" aria-label="Fictional cohort metrics"></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7">
+<title>Funnel in motion · The Optimized CEO</title>
+<link rel="icon" href="brand.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="diagram.css"></head>
+<body class="mapping">
+<header><div class="wrap head">
+<div class="brand"><svg class="toc-wire-logo" width="36" height="36" data-toc-wire-logo="" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="#0a0a0c" stroke-linecap="round"><line x1="90.137" y1="32.057" x2="29.863" y2="32.057" stroke-width="2.983"/><line x1="90.137" y1="32.057" x2="94.195" y2="91.705" stroke-width="3.184"/><line x1="90.137" y1="32.057" x2="60.000" y2="38.219" stroke-width="3.527"/><line x1="90.137" y1="32.057" x2="60.000" y2="73.904" stroke-width="2.791"/><line x1="25.805" y1="91.705" x2="29.863" y2="32.057" stroke-width="3.184"/><line x1="25.805" y1="91.705" x2="94.195" y2="91.705" stroke-width="3.385"/><line x1="25.805" y1="91.705" x2="60.000" y2="38.219" stroke-width="3.728"/><line x1="25.805" y1="91.705" x2="60.000" y2="73.904" stroke-width="2.992"/><line x1="29.863" y1="32.057" x2="60.000" y2="38.219" stroke-width="3.527"/><line x1="29.863" y1="32.057" x2="60.000" y2="73.904" stroke-width="2.791"/><line x1="94.195" y1="91.705" x2="60.000" y2="38.219" stroke-width="3.728"/><line x1="94.195" y1="91.705" x2="60.000" y2="73.904" stroke-width="2.992"/></g></svg>The Optimized CEO</div>
+<div class="headRight">
+<button id="setup-toggle" aria-pressed="false">Setup</button><button class="asof" id="about" data-icon="history">Fictional sample</button>
+<button id="open" class="primary" data-icon="chart">View KPIs</button></div>
+<div id="replayActions" role="group" aria-label="Replay options">
+<button data-mode="all" aria-pressed="true">All sample leads</button>
+<button data-mode="crm" aria-pressed="false">Sample CRM leads</button>
+<button data-mode="ideal" aria-pressed="false">Ideal sample journey</button>
+<div class="select" data-icon="users"><select id="pick" aria-label="A fictional lead or client"></select></div>
+</div>
+</div></header>
+<main class="wrap">
+<section id="motion">
+<div id="panel">
+<button id="board" aria-label="Open KPIs for the current stage"><canvas id="flow" aria-hidden="true"></canvas></button>
+<section id="diagram" aria-label="Connected funnel diagram">
+<div id="mapView"><div id="world"><svg id="wiring" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg><div id="blocks"></div><div id="travellers"></div></div></div>
+<div class="mapTop">
+<div class="legend"><span><i></i>Sample route</span><span><i></i>Possible</span><span><i></i>Not configured</span></div>
+<div class="scaleButtons"><button id="less" aria-label="Zoom out">−</button><button id="fit" title="Fit the whole map">Fit map</button><button id="more" aria-label="Zoom in">+</button></div>
+</div></section>
+<div id="leadTip" hidden></div>
+<div class="hud">
+<div id="status"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span id="state"></span><span id="progress"></span><button id="editIdeal" hidden>Edit timing</button></div>
+<div id="windowControl" class="select" data-icon="calendar"><select id="windowDays" aria-label="Funnel replay period"><option value="together">Play together</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option><option value="all">All history</option></select></div>
+<div id="caption"><div id="infoLine"></div><h1 id="headline"></h1><p id="description"></p></div>
+<div id="nodes" aria-label="Stage KPIs"></div>
+<div class="controls">
+<button id="play" aria-label="Pause replay" data-icon="pause"></button>
+<button id="prev" title="Previous moment" aria-label="Previous moment" data-icon="prev"></button>
+<button id="next" title="Next moment" aria-label="Next moment" data-icon="next"></button>
+<span id="elapsed"></span>
+<div class="track"><input type="range" id="seek" min="0" max="100" step=".01" value="0" aria-label="Replay position"><div id="ticks"></div></div>
+<span id="duration"></span>
+<button id="viewToggle" title="Switch visualization">3D view</button>
+<button id="camera" aria-pressed="false" data-icon="camera"><span>Follow cam</span></button>
+<div class="select speed"><select id="speed" aria-label="Playback speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></div>
+<button id="sound" title="Turn sound on" aria-label="Turn sound on" data-icon="mute"></button>
+<button id="expand" title="Expand replay" aria-label="Expand replay" data-icon="expand"></button>
+</div>
+</div>
+</div>
+<div class="subhead"><h2 id="activityTitle">Recent activity</h2><div class="actions"><div class="select date" data-icon="calendar"><select id="range" aria-label="Activity date range"><option value="30">Last 30 days</option><option value="90" selected>Last 90 days</option><option value="365">Last 12 months</option><option value="all">All history</option></select></div>
+<div class="select filter" data-icon="filter"><select id="filter" aria-label="Filter activity by stage"><option value="-1">All stages</option></select></div></div></div>
+<div id="log" class="panel"></div>
+<section id="public-setup" class="panel" hidden aria-labelledby="setup-heading"><h2 id="setup-heading">Your local funnel setup</h2><p>Click any card on the map to configure a source. Choose a platform, then manually enter a total or import a local aggregate CSV. No live account connection or credentials.</p><div class="setup-fields"><label>Business name<input id="setup-business" maxlength="100" placeholder="Your business"></label><label>Review period<input id="setup-period" maxlength="100" placeholder="e.g. January 2027"></label></div><div id="setup-counts"></div><div class="setup-actions"><button id="setup-export" class="primary">Download setup JSON</button><button id="setup-clear">Clear local setup</button></div><p id="setup-status" role="status"></p></section>
 </section>
-  <section class="card flow" aria-labelledby="flow-title">
-    <div class="cardhead"><div><p class="eye">01 / FLOW MAP</p><h2 id="flow-title">Your funnel in motion</h2><p id="map-description">Explore a fictional flow. Select any node or stage for details.</p></div><div class="playgroup"><label class="filter-label">Highlight<select id="lane-filter"><option value="all">All stages</option><option value="0">Attract</option><option value="1">Capture</option><option value="2">Nurture</option><option value="3">Convert</option><option value="4">Keep + Refer</option></select></label><button id="map-fit" type="button" class="btn">Fit map</button></div></div>
-    <div class="flowgrid"><div class="instrument" aria-label="Five-stage example funnel">
-      <div class="network-scroll" tabindex="0" aria-label="Scrollable example network, from attraction to referral"><svg id="network" viewBox="0 0 1150 640" role="group" aria-label="Five horizontal lanes of a branching funnel" xmlns="http://www.w3.org/2000/svg"></svg></div>
-      <div class="playback"><div class="playgroup"><button id="play" type="button" class="btn dark">Play flow</button><button id="prev" type="button" class="btn">Previous</button><button id="next" type="button" class="btn">Next</button><button id="replay" type="button" class="btn">Replay</button></div><label class="scrub">Stage <input id="scrub" type="range" min="0" max="4" step="1" value="0" aria-label="Select funnel stage"></label><label class="filter-label">Speed<select id="speed"><option value="1">1×</option><option value=".5">0.5×</option><option value="2">2×</option></select></label></div>
-      <ol id="stages" class="stages" aria-label="Select stage for details"></ol>
-      <div class="legend"><span><i class="solid-key"></i> Direct handoff</span><span><i class="dashed-key"></i> Optional path</span><span><i class="pearl-key"></i> Illustrative movement</span></div>
-      <p class="chartnote">The network narrows as the cohort progresses. Several paths can run together. Sample movement is illustrative, not individual people or live activity.</p>
-    </div><div class="inspector" id="detail" aria-live="polite"></div></div>
-    <p class="sr" id="motion-message" role="status"></p>
-  </section>
-  <section id="demo-handoff" class="handoff"><div><p class="eye">02 / YOUR BUSINESS</p><h2>Put your own funnel on paper.</h2><p>Start with a blank setup. Willow Studio’s sample numbers stay here.</p></div><button type="button" class="btn dark" id="open-setup">Set up my funnel</button></section>
-<section id="setup" aria-label="Your setup" hidden>
-  <div class="strip"><div><span class="eye">YOUR CONFIGURATION</span><h2>Make it yours</h2><p>Define what moves someone forward. Your settings stay in this browser unless you copy or download them.</p></div><span class="chip">NO CONNECTIONS ACTIVE</span></div>
-  <div class="setupgrid"><nav class="steps" aria-label="Setup steps">
-    <button id="nav-0" type="button" aria-current="step"><b>01</b><span>Describe your funnel<small>Business & tools</small></span></button>
-    <button id="nav-1" type="button"><b>02</b><span>Map stages & targets<small>What counts at each step</small></span></button>
-    <button id="nav-2" type="button"><b>03</b><span>Take your setup with you<small>Sheet starter & agent prompt</small></span></button>
-    <p id="save-state" class="save-state" role="status"></p>
-  </nav>
-  <div class="card stepcard">
-    <section id="step-0" aria-labelledby="step-title-0"><p class="eye">STEP 01 / 03</p><h2 id="step-title-0" tabindex="-1">What are you tracking?</h2><p>Start with one offer or one journey. A source is where you’ll check the numbers, not a connection this site makes.</p>
-    <div class="fields"><label>Business name<input id="business" maxlength="100" placeholder="e.g. Your studio"></label><label>Offer or customer journey<input id="offer" maxlength="120" placeholder="e.g. Discovery call to retained client"></label><label>Where the records live<input id="tools" maxlength="140" placeholder="e.g. CRM, forms, calendar"></label><label>Review cadence<select id="cadence"><option value="">Choose a cadence</option><option>Weekly</option><option>Every two weeks</option><option>Monthly</option></select></label></div>
-    <div class="actions"><button id="next-0" class="btn dark" type="button">Next: Map stages</button></div></section>
-    <section id="step-1" aria-labelledby="step-title-1" hidden><p class="eye">STEP 02 / 03</p><h2 id="step-title-1" tabindex="-1">Define the handoffs</h2><p>These labels match the original five stages. Rename them if your funnel works differently. Choose one event per stage so you don’t count a person twice. Describe your actual channels or routes for each stage. Add an observed count if you have one; leave it blank if it isn’t known.</p>
-    <div id="setup-stages" class="setup-stages"></div><div class="actions"><button id="back-1" class="btn" type="button">Back</button><button id="next-1" class="btn dark" type="button">Next: Export setup</button></div></section>
-    <section id="step-2" aria-labelledby="step-title-2" hidden><p class="eye">STEP 03 / 03</p><h2 id="step-title-2" tabindex="-1">Your funnel board</h2><p>These are the counts you entered for one review period. Nothing is imported, and a missing count doesn’t become zero.</p><div id="local-board" class="local-board" aria-label="Your local funnel metrics"></div><h3 class="export-title">Set it up in your own tools</h3><p>Start a Sheet with the header row below, then use the prompt with your own agent. Only give that agent the data it’s authorized to see.</p><ol class="exportsteps"><li>Copy the CSV header into a new Google Sheet or spreadsheet.</li><li>Log dated events using stable, non-identifying IDs.</li><li>Use the prompt to review stage counts, gaps and handoffs. Nothing here is connected or running automatically.</li></ol>
-    <label for="export-data">Copyable setup and agent prompt</label><textarea id="export-data" readonly rows="10" spellcheck="false"></textarea><div class="actions"><button id="back-2" class="btn" type="button">Back</button><button id="copy-config" class="btn dark" type="button">Copy setup & prompt</button><button id="download-config" class="btn" type="button">Download JSON</button></div><p id="export-result" role="status"></p>
-    <details class="reset"><summary>Clear this browser’s setup</summary><p>This removes only this funnel setup on this device. Download a copy first if you want to keep it.</p><button id="reset-config" class="btn" type="button">Clear local setup</button></details></section>
-  </div></div>
+<section id="dashboard" hidden>
+<div class="pagehead"><h1>KPI dashboard</h1><div class="actions"><button id="back" data-icon="pulse" class="primary">Activity replay</button></div></div>
+<div id="metrics"></div>
+<div id="insights"></div>
 </section>
-<dialog id="source-dialog" aria-labelledby="source-heading"><form id="source-form" method="dialog"><div class="dialog-head"><div><p class="eye">SOURCE / CONNECTION SETUP</p><h2 id="source-heading">Configure a source</h2></div><button type="button" class="btn" id="source-close">Close</button></div><p id="source-context"></p><p id="source-demo-note" hidden>This is an example node, not a real connection. Switch to Setup to map your own platform.</p><div id="source-config"><label>Platform or tool<select id="source-platform"><option value="">Choose a source</option><option>Google Sheets</option><option>HubSpot</option><option>ActiveCampaign</option><option>Mailchimp</option><option>Instagram</option><option>Facebook</option><option>Google Analytics</option><option>Calendly</option><option>Stripe</option><option>Zapier</option><option>Other / manual</option></select></label><label>Source label<input id="source-name" maxlength="80" placeholder="e.g. Main inquiry form"></label><label>Update method<select id="source-method"><option value="manual">Manual counts</option><option value="csv">CSV import</option></select></label><p class="source-help">A configured source is not a live connection. No account credentials are requested. To import a file, use one row with the exact column <code>count</code>, or a two-column <code>stage,count</code> file containing a matching stage name.</p><label id="csv-label" hidden>Import local CSV file<input id="source-csv" type="file" accept=".csv,text/csv"></label><p id="source-result" role="status"></p><div class="actions"><button class="btn dark" type="button" id="source-save">Save source</button><button class="btn" type="button" id="source-clear">Remove source</button></div></div><button id="source-setup" class="btn dark" type="button" hidden>Configure my own source</button></form></dialog>
-</main><footer class="wrap footer"><span>THE OPTIMIZED CEO</span><span>Sample data is fictional. Setup stays on this device.</span></footer>
+<footer><span id="period"></span><button id="sources" data-icon="info">Data sources</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div><button id="close" data-icon="close" aria-label="Close"></button><div id="content"></div></div></dialog>
+<script src="data.js"></script><script src="sheet.js"></script>
+<script src="journeys.js"></script>
+<script src="app.js"></script>
+<script src="cards.js"></script><script src="diagram.js"></script><script src="flow.js"></script>
+<script src="toc-wire-motion.js"></script><script src="public-setup.js"></script>
 </body></html>
