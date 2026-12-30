@@ -455,3 +455,17 @@ body.mapping.publicSetup:not(.dashboard) .head{height:65px!important}
  .setupbar>div{min-width:0;flex:1 1 100%}
  .setupbar{gap:5px}
 }
+.obtop-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;max-width:430px}.obtop-actions .primary{border-radius:999px;padding:8px 15px;white-space:nowrap}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}.quiz-top progress{width:90px;accent-color:#0071e3}
+#public-quiz-form label,#channel-form label{display:block;font-size:13px;font-weight:650;margin:8px 0}
+#public-quiz-form input:not([type=checkbox]),#public-quiz-form select,#ai-prompt,#sheet-columns{display:block;width:100%;min-width:0;box-sizing:border-box;padding:10px;margin-top:5px;background:#fff;color:#1d1d1f;border:1px solid #c7cbd3;border-radius:8px;font:inherit}
+#quiz-channels{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#quiz-channels label{display:flex;align-items:center;gap:7px;padding:7px;border:1px solid #dce3ed;border-radius:8px;margin:0}
+#quiz-channels input{width:17px;height:17px;accent-color:#0071e3}
+.sheet-status{background:#eef6ff;border:1px solid #d6e5f7;color:#0066cc;border-radius:8px;padding:9px 11px;font-size:13px}
+.quiz-summary{display:grid;grid-template-columns:1fr 1.5fr;gap:9px;margin:16px 0}.quiz-summary dt{font-weight:650;font-size:13px;color:#515866}.quiz-summary dd{margin:0;font-size:14px;overflow-wrap:anywhere}
+.ai-opt{display:flex;align-items:start;gap:8px;font-size:13px;line-height:1.45;margin:10px 0}.ai-opt input{width:17px;height:17px;flex:0 0 17px;accent-color:#0071e3}
+#ai-prompt{font-size:13px;line-height:1.5;resize:vertical;min-height:150px;max-height:280px}
+#ai-status,#sheet-result{color:#0066cc;font-size:13px}
+#advanced-numbers{margin-top:18px;border-top:1px solid #dce1e8;padding-top:12px}#advanced-numbers summary{font-size:13px;color:#0066cc;cursor:pointer;font-weight:650}
+@media(max-width:719px){.obtop{flex-direction:column}.obtop-actions{justify-content:flex-start;max-width:100%}.quiz-summary{grid-template-columns:1fr}.quiz-summary dd{margin-bottom:6px}}
